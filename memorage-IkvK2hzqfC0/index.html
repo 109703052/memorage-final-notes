@@ -400,6 +400,59 @@ body>header .text-size-control,body>header .text-size-status:not([hidden]){color
 /* source-peek-toggle:start */
 #peek-toggle[aria-pressed="true"]{background:var(--wash)}
 /* source-peek-toggle:end */
+/* explain-view:start */
+#explain-toggle{background:var(--speak-line);color:#fff;border-radius:6px;font-weight:600}
+#explain-toggle[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+body.explain-open{overflow:hidden}
+#explain-view{position:fixed;left:0;right:0;bottom:0;top:49px;z-index:60;display:flex;flex-direction:column;background:var(--surface);color:var(--ink)}
+#explain-view[hidden]{display:none}
+.ex-head{display:flex;align-items:center;gap:12px;padding:10px 28px;border-bottom:1px solid var(--line);background:var(--paper)}
+.ex-title{display:flex;align-items:baseline;gap:12px;min-width:0}
+.ex-title strong{font-size:16px}
+.ex-title span{font-size:13px;color:var(--muted)}
+#ex-chapter{margin-left:auto;max-width:min(46ch,40vw);font:inherit;font-size:13px;padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:var(--raised);color:var(--ink)}
+#ex-close{font:inherit;font-size:13px;padding:5px 14px;border:1px solid var(--line);border-radius:6px;background:var(--accent-bg);color:var(--on-accent);cursor:pointer}
+.ex-body{flex:1;overflow:auto;padding:0 28px 60px;outline:none}
+.ex-cols,.ex-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:32px;max-width:1500px;margin:0 auto}
+.ex-cols{position:sticky;top:0;z-index:1;padding:9px 0;background:var(--surface);border-bottom:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--faint)}
+.ex-chapter{max-width:1500px;margin:34px auto 6px;font-size:18px;font-weight:650;line-height:1.5}
+.ex-row{padding:18px 0 22px;border-top:1px solid var(--line)}
+.ex-chapter+.ex-row{border-top:0}
+.ex-para{margin:0 0 12px}
+.ex-time{font-size:12px;color:var(--faint);margin:0 0 4px;font-variant-numeric:tabular-nums}
+.ex-read p{margin:0;padding:.75em 1em;border-radius:8px;background:var(--wash);font-size:15px;line-height:1.9}
+.ex-read p.ex-zh{margin-top:6px;background:transparent;border:1px dashed var(--line);color:var(--muted);font-size:14.5px}
+.ex-zh .ex-zh-label{display:inline-block;margin-right:.6em;font-size:12px;font-weight:600;color:var(--faint)}
+#ex-peek{font:inherit;font-size:13px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--ink);cursor:pointer;white-space:nowrap}
+#ex-peek[aria-pressed="true"]{background:var(--wash)}
+body.explain-open #source-peek{z-index:70}
+body.explain-open #source-peek [data-edit-reading]{display:none}
+.ex-read p.ex-empty{background:transparent;color:var(--faint);font-size:13.5px}
+.ex-note{align-self:start;padding:14px 18px 16px;border:1px solid var(--line);border-left:3px solid var(--speak-line);border-radius:0 10px 10px 0;background:var(--raised)}
+.ex-note-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin:0 0 10px}
+.ex-note h3{margin:0;font-size:16.5px;font-weight:650;line-height:1.5}
+.ex-goto{flex-shrink:0;font:inherit;font-size:12.5px;padding:3px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+.ex-goto:hover{background:var(--wash);color:var(--ink)}
+.lesson-actions .explain-section{color:var(--speak-line);font-weight:600}
+.lesson.ex-landed{outline:2px solid var(--speak-line);outline-offset:4px;transition:outline-color 1.6s}
+.ex-note .note-table th{white-space:nowrap}
+#ex-chapter{box-sizing:border-box;min-width:0}
+@media (max-width:820px){
+ .ex-head{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px 10px;padding:10px 14px}
+ .ex-title span{display:none}
+ #ex-peek{grid-column:2;grid-row:1}
+ #ex-close{grid-column:3;grid-row:1}
+ #ex-chapter{grid-column:1/-1;margin:0;max-width:none;width:100%}
+ .ex-chapter{margin-top:22px;font-size:17px}
+ .ex-body{padding:0 14px 40px}
+ .ex-cols{display:none}
+ .ex-row{grid-template-columns:minmax(0,1fr);gap:12px}
+ .ex-read::before,.ex-note::before{display:block;font-size:12px;font-weight:600;color:var(--faint);margin:0 0 6px}
+ .ex-read::before{content:"閱讀稿（老師的話）"}
+ .ex-note::before{content:"白話解說"}
+}
+/* explain-view:end */
+
 </style></head>
 <body data-pane="notes"><header><strong><a class="brand-home" href="../">LectureThread／課脈</a></strong><span class="course-title" title="講義由 Claude Code 根據上課錄影的逐字稿和Key-value Store投影片整理。沒有逐句回聽錄音確認；不確定的地方列在首頁的「待核對清單」。">Key｜Key-value store（上）：從relational table到directory-based architecture</span><div id="reading-head"></div><div class="toolbar"><details class="course-info"><summary>課程資訊</summary><div class="course-info-body"><strong>Key｜Key-value store（上）：從relational table到directory-based architecture</strong><p class="course-description">講義由 Claude Code 根據上課錄影的逐字稿和Key-value Store投影片整理。沒有逐句回聽錄音確認；不確定的地方列在首頁的「待核對清單」。</p><a class="upstream-credit" href="https://github.com/drpwchen/lecture-to-notes" target="_blank" rel="noopener noreferrer">基於 lecture-to-notes · drpwchen</a></div></details><span id="layout-storage-status" role="status" hidden></span><div class="reader-controls"><button id="toggle-nav" aria-expanded="false" aria-controls="chapter-nav">章節</button><button id="toggle-transcript" aria-expanded="false" aria-controls="sources">展開逐字稿</button></div></div></header>
 <div class="layout"><div id="chapter-dock"><button id="chapter-tab" aria-label="展開章節導航" aria-controls="chapter-nav" aria-expanded="false">章節</button><nav id="chapter-nav" hidden inert aria-label="課程章節"><div class="nav-heading"><h2>章節</h2><button id="close-nav" aria-label="關閉章節選單">關閉</button></div><input id="search" type="search" aria-label="搜尋章節與講義" placeholder="搜尋章節與講義"><div id="segments"></div><details id="source-nav"><summary>查看原始畫面</summary><p>依影片時間查閱投影片與手寫變化。</p><input id="source-search" type="search" aria-label="搜尋原始畫面" placeholder="搜尋畫面或時間"><div id="source-segments"></div><p id="source-count" role="status"></p><button id="source-more" hidden>顯示更多畫面</button></details></nav></div>
@@ -1435,4 +1488,156 @@ async function playYouTubeRange(start,end,label,resume=null){
    }});
  }catch(error){if(request===playbackRequest)message.textContent=error.message;}
 }
-</script></body></html>
+</script><script type="application/json" id="explain-data">{"items":[{"key":"p0","first":0,"last":7,"chapter":"從GFS到key-value store：為什麼不只用relational database","heading":"從 GFS 接過來：先找 index，再找資料","text":"這段在講：這一講的主角 key-value store 是什麼，以及它為什麼接在 GFS 後面講：兩者做的都是「先找 index、再找資料」。可以拆成 2 個重點：\n\n#### 1. Key-value store（鍵值儲存）是什麼\n- **它是什麼**：一種管理大量資料的資料庫，用法就是「給一個 key、找到對應的 value」。\n- **比喻**：像置物櫃：key 是櫃號，value 是櫃子裡的東西，報上櫃號就拿得到東西。\n\n#### 2. GFS 早就在做同樣的事\n第 3 講（CH7）講過的 Google File System（GFS），大多是這樣找資料：\n\n1. 把 file path encode（編碼）成一個 string。\n2. 用某種方式從這個 string 找到它的 index（索引）。\n3. 藉由 index 找到對應的 **chunk mapping**（哪個 chunk 在哪個 chunkserver；chunk 是 GFS 把檔案切成的資料塊，chunkserver 是存放 chunk 的伺服器）。\n\n- **白話說**：file path 就像 key，「chunk 放在哪台 chunkserver」就像 value。\n- **為什麼重要**：這種需求很普遍：Meta、Google、Amazon 這類 cloud service provider（雲端服務業者）都要維護大量資料。\n\n**一句話記住**：key-value store 就是「給 key、找 value」；GFS 用 file path 找 chunk 位置，做的是同一件事：先找 index，再找資料。"},{"key":"p1","first":8,"last":30,"chapter":"從GFS到key-value store：為什麼不只用relational database","heading":"Relational database 的問題：schema 定了就很難改","text":"這段在講：早期大家用 relational database 存大量資料，但它的欄位結構一旦定下來就很難再擴充，這是後來改用 key-value store 的第一個理由。可以拆成 3 個重點：\n\n#### 1. Relational database（關聯式資料庫）\n- **它是什麼**：早期存大量資料的主流，例如 MySQL 這類 SQL-based 的 database。\n- **怎麼設計**：要先做 **normalization**（正規化），依規則把資料拆成幾張結構整齊的表，避免同一份資料重複存放。\n- **結果**：正規化完成後，**schema**（資料表的欄位結構）大致就固定下來，**很難再擴充**。\n- **第 1 講也提過**：relational database 要先設計好 schema，才能建 table、存資料。\n\n#### 2. 老師的例子：事後想多加一個必填欄位\n1. 你突然發現客戶的某個屬性非常重要，會影響後面的 data mining（資料探勘）或 data analysis（資料分析）。\n2. 所以要開始蒐集它，在表裡多加一個欄位。\n3. 你又希望它是**每筆資料都必須有值**的欄位。\n4. 可是之前存下的資料都沒有這個欄位，這時 relational database 就很難調整。\n\n- **比喻**：像已經發出去、收回來的報名表，事後才想加一個「必填」欄位：新的表格可以加，但收回來的舊表格全都缺這一格。\n\n#### 3. 結果：改用比較有彈性的 key-value store\n- 因此後來大家改用比較有彈性的資料表設計，也就是 key-value store。\n\n**一句話記住**：relational database 的 schema 在正規化後就固定，事後要加欄位（尤其是每筆都要有值的欄位）很難；所以大家改用比較有彈性的 key-value store。"},{"key":"p2","first":31,"last":34,"chapter":"從GFS到key-value store：為什麼不只用relational database","heading":"另一個理由：存取效率","text":"這段在講：改用 key-value store 的第二個理由：資料在 memory 與 storage 上存取的效率比較好。\n\n- **它是什麼**：key-value store 也是針對資料在 memory 與 storage 上的存取，performance 比較好的設計。\n- **為什麼比較好**：要等後面看到它怎麼存資料才說得清楚，答案在兩個地方：\n  - 本講後面第 4 章的 column-based storage（每個欄位各存一張表）；\n  - 之後要講的 index 結構。\n- **白話說**：承接前面「schema 定了就很難改」：第一個理由是彈性（schema 好擴充），這裡的第二個理由是效率（存取快）。\n\n**一句話記住**：選 key-value store 有兩個理由：schema 有彈性，以及 memory／storage 的存取效率比較好。"},{"key":"p3","first":35,"last":53,"chapter":"Key就是index：從inode number到key-value database","heading":"對照：file system 怎麼用 inode number 找到資料","text":"這段在講：為了說明「key 其實就是 index」，先回頭看 file system：拿到一個 inode number，就能照公式算出 inode 在哪裡。可以拆成 2 個重點：\n\n#### 1. Inode number 本身就像一個 index（索引）\n- **回想**：inode 是 file system 裡記錄一個檔案的資訊、以及指向資料的 pointer 的小結構，第 2 講講過。\n- **怎麼運作**：\n  1. 給一個 inode number，從這個 number 推算 inode 所在的位置。\n  2. 找到 inode 後，再沿著它的 pointer 找到資料。\n- **白話說**：這個號碼就是**索引值**：要找 20 號 item 在哪裡，就拿著 20 這個 index，照一連串的公式走下去。\n\n#### 2. 例子：inode 20 的位置公式\n老師在投影片右上角寫下：`Inode 20 × 256 + start offset`\n\n| 公式裡的東西 | 意思 |\n|---|---|\n| 20 | inode number |\n| 256 | inode size（256 byte） |\n| start offset | inode table 的起點（start address） |\n\n- **怎麼算**：把 inode number 乘上 inode size，得到它離 inode table 起點多遠；再加上起點，就是這個 inode 的位置。\n\n> **整理補充**：沿用第 2 講（FS）的假設（inode table 從 12 KB＝12,288 B 開始），inode 20 距離起點 `20 × 256 = 5,120 B`，位置是 `12,288 + 5,120 = 17,408 B`。\n\n**一句話記住**：在 file system 裡，inode number 本身就是 index，照 `inode number × inode size + start offset` 就算得出 inode 的位置。"},{"key":"p4","first":54,"last":84,"chapter":"Key就是index：從inode number到key-value database","heading":"Key-value store：給 key，找到它指向的 value","text":"這段在講：key-value store 和 inode 一樣是「拿一個 index 找資料」，差別在於 key 之間沒有關係，而且位置不是用公式算出來，而是去 search 出來。可以拆成 3 個重點：\n\n#### 1. 給 key，找 value\n- **它是什麼**：**給系統一個 key，系統要找出這個 key 指向的 value 在哪裡**。\n- **和 key 有關係的**：只有後面存的那份資料，可能是一個 data structure、object 或 content。\n- **投影片的定義**：用一個 **unique key**（不會重複的 key）搭配一個可以任意大的 data field；可以用單一 key，或多個 key 的組合，取回對應的 value。\n- **比喻**：還是置物櫃：key 是櫃號，value 是櫃子裡的東西。\n\n#### 2. Non-relational database（非關聯式資料庫）\n- **它是什麼**：key 和 key 之間沒有什麼關係，key 只拿來做索引，所以 key-value database 是一種 **non-relational database**。\n- **怎麼用**：一般就是給一個 key，做 query（查詢），把資料拉出來。\n- **例外**：通常不會用一個 key 去找另一個 key；除非產生 index 時，有把相對應的 feature（特徵）encode 進去。\n\n> **整理補充**：non-relational 指不使用 relational model（固定的 schema、用 primary key 與 join 把多張 table 連起來），正好對照前面第 1 章說的 schema 難擴充。\n\n#### 3. 和 inode 的差別：不是算出來，是查出來\n跟 inode 比，這裡**不用經過 inode number 那樣的換算公式**，而是根據 database 去 search：\n\n1. 這個 key 在哪一個 block；\n2. 這個 block 在哪裡；\n3. 再找出對應的 pointer，指到它的 value。\n\n- **白話說**：inode number 的位置是用公式「算」出來的；key 的位置是到 database 裡「查」出來的。\n\n**一句話記住**：key-value store 是給 key 找 value；key 彼此無關（non-relational），位置不是用公式算，而是查 database 找出來。"},{"key":"p5","first":85,"last":96,"chapter":"Key就是index：從inode number到key-value database","heading":"Key 的大小與 key management","text":"這段在講：key 要多大由應用自己決定；而 key-value store 真正的核心，是怎麼管理 key（也就是 index），才能快速找到 value。可以拆成 2 個重點：\n\n#### 1. Key 的 size：由使用者自己決定\n- **它是什麼**：**Key 的 size 由使用者自己決定**，完全取決於應用。\n- **例子**：\n  - 非常小的 key：在 IoT（物聯網）system 佈置 sensor（感測器）時，可以在 IoT 裝置上建一個很小的 database，key 就不會給太大。\n  - 也可以是非常大的 key。\n\n> **注意**：第 1 講提到 key 的大小在一個範圍內（課堂舉 4 bytes 到 4 KB）；這一講老師強調的是 key 要多大由應用決定，可以很小，也可以很大。\n\n#### 2. 最重要的是 key management（Index）\n- **它是什麼**：key-value store 最重要的概念是 index 的 search，也就是投影片強調的 **key management（Index）**：怎麼管理 key，才能快速找到 value。\n- **白話說**：置物櫃一多，難的不是櫃子本身，而是「櫃號怎麼排、怎麼記」，才能一下子找到那一櫃。\n\n**一句話記住**：key 的大小看應用；key-value store 的核心是 key management，也就是 index 怎麼管理、怎麼 search。"},{"key":"p6","first":97,"last":120,"chapter":"put與get：介面、兩種擺放方式與scalability","heading":"put 與 get：把東西存進去、拿出來","text":"這段在講：key-value store 最常用的兩個動作是 put（存）和 get（取），以及 key 和 value 在裡面有兩種擺法。可以拆成 2 個重點：\n\n#### 1. 兩個 interface：put 與 get\n做 key-value database system 時，最常見的兩個 interface（對外提供的操作）是：\n\n| Interface | 做什麼 | 白話解釋 |\n|---|---|---|\n| `put(key, value)` | 把一個 value 和一個 key 配對，寫進 database，讓兩者產生關聯 | 指定櫃號，把東西放進去 |\n| `value = get(key)` | 之後給同一個 key，就把它的 value 拿出來 | 報上櫃號，把東西拿回來 |\n\n#### 2. put 建立關聯時，資料的兩種擺放方式\n老師在投影片上畫了兩種格子：\n\n1. 〔Key｜Value〕：key 後面直接接 value，兩者存在一起。\n2. 〔Key｜Ptr〕再用箭頭指到 Value：key 後面存一個 pointer（指標），pointer 指到 value 真正存放的位置。\n\n- **比喻**：第一種像東西直接放在櫃子裡；第二種像櫃子裡只放一張紙條，寫著東西放在倉庫的哪一格。\n- **老師提醒**：**Meta 與 Google 的 key-value store 現在大多採用第二種**，也就是 key 與 value 分開存放的方式（鍵值分離）。\n- **共同目的**：不論哪一種，都是讓 key 和 value 產生關聯：給一個 key，就能取得相關的 value。\n\n**一句話記住**：put 建立 key 和 value 的關聯，get 用 key 取回 value；value 可以和 key 存在一起，也可以只存 pointer（鍵值分離，Meta 與 Google 現在多用這種）。"},{"key":"p7","first":121,"last":146,"chapter":"put與get：介面、兩種擺放方式與scalability","heading":"為什麼用 key-value store：scalability（可擴充性）","text":"這段在講：大家用 key-value store 最主要的理由：資料變多時，很容易把它分散到更多機器上。可以拆成 3 個重點：\n\n#### 1. Scalability（可擴充性）\n- **它是什麼**：資料量變大時，系統能跟著擴充、撐住更大的量。\n- **能撐多大**：key-value store 很容易擴充到 PB（petabyte，比 TB 大一級，約 1,000 TB）等級或更多的資料。\n- **怎麼做到**：把資料分散到幾百、甚至幾千台機器上。\n- **附帶的好處**：存取快，也減少查詢資料的 overhead（額外成本）。投影片也說，它在設計上比傳統 **DBMS**（Database Management System，資料庫管理系統）更快、overhead 更低。\n\n> **注意**：overhead 這個詞，老師和投影片指的不一樣：老師講的 overhead 指查詢的成本；投影片的 overhead 指的是 additional storage，也就是額外的儲存空間。\n\n#### 2. 為什麼容易擴充到很多機器上：以 GFS 為例\n1. 把 file path encode 成 key。\n2. metadata server（也就是第 3 講 GFS 的 master：只記資料放在哪、不存資料本身的伺服器）底下，就可以很容易地**再加 chunkserver**。\n3. database 的規模就能擴得很大。\n\n- **比喻**：像圖書館：查詢台（metadata server）只記每本書放在哪個書庫，書一多，就再加開一間書庫（chunkserver），查詢台多記幾筆位置就好。\n\n#### 3. 和傳統 DBMS 比\n\n| 比較 | Key-value store | 傳統 DBMS |\n|---|---|---|\n| 速度與 overhead（投影片） | 更快、overhead 更低 | 相對較慢、overhead 較高 |\n| 設計彈性 | 更彈性、不會被綁死 | 要改 schema 就比較繁瑣 |\n| 設計時間 | 比較短 | 比較長 |\n\n**一句話記住**：key-value store 最大的賣點是 scalability：資料能分散到幾百、幾千台機器，擴充到 PB 等級；設計也比傳統 DBMS 更彈性。"},{"key":"p8","first":147,"last":164,"chapter":"KV-store與relational table：每個欄位一張表，就是column-based storage","heading":"傳統的 relational table：一列一筆資料，靠 primary key 連結","text":"這段在講：為了比較，先看傳統 relational database 的一張表長什麼樣，以及它靠什麼和別的表連起來。可以拆成 2 個重點：\n\n#### 1. Primary key（主鍵）\n- **它是什麼**：在傳統的 relational database 裡，**一個 schema 一定有一個 key**，作為這個 schema 的 **primary key**（主鍵）。\n- **用途**：再用 primary key 和其他 table 連結。\n- **白話說**：primary key 像學號：每筆資料都有一個，別張表只要記學號，就能連回同一個人。\n\n#### 2. 投影片的例子：典型的 schema\n每個欄位都有自己的定義，依序是 State（州）、ID、Population（人口數）、Area（面積）與 Senator_1（參議員）。例如：\n\n| State | ID | Population | Area | Senator_1 |\n|---|---|---|---|---|\n| Alabama | 1 | 4,822,023 | 52,419 | Sessions |\n\n- **白話說**：一列（row）就是一個州的完整資料，所有欄位排在一起。\n- **老師提醒**：這裡只講 key-value store 與一般 database 差別的大概，重點是 key-value store 對 memory／storage architecture 的影響；database 本身有興趣，可以再去修 database 課。\n\n**一句話記住**：relational table 每一列存一整筆資料，所有欄位放在一起，並用 primary key 和其他 table 連結。"},{"key":"p9","first":165,"last":194,"chapter":"KV-store與relational table：每個欄位一張表，就是column-based storage","heading":"拆成 KV table：先用州名查到 ID，再用 ID 查其他欄位","text":"這段在講：只有兩欄（key, value）的 KV table，也能拼出一整張 relational table：把每個欄位拆成獨立的表，再用同一個 ID 串起來。可以拆成 3 個重點：\n\n#### 1. 怎麼拆：每個欄位獨立成一張表\n- **它是什麼**：KV-store 看起來只是兩欄（key, value）、只有一個 key 欄的表，但**可以用它組出更複雜的 relational table**。\n- **怎麼做**：要把前面那張 relational table 改成 key-value store，最直接的方式是**把每個欄位獨立出來**，各自成為一張 table（也可以是一個 file）。\n\n投影片的 KV 版本：\n\n| 表 | Key | Value | 白話解釋 |\n|---|---|---|---|\n| State → ID | State（州名） | ID | 用真正的 key 索引的表，投影片標為 Index |\n| ID → Population | ID | Population | 用 ID 索引 |\n| ID → Area | ID | Area | 用 ID 索引 |\n| ID → Senator_1 | ID | Senator_1 | 用 ID 索引 |\n\n#### 2. 關鍵：查到的 ID 再當作其他表的 key\n- **怎麼運作**：在 State → ID 表裡，State 是 key、ID 是 value；**查到的 ID 再當作其他表的 key**。\n- **同一個 ID 串起來**：同一州在每張表都用相同的 ID，例如 Alabama 是 1，它的人口、面積、參議員也都以 1 索引。\n- **名稱提醒**：投影片把 State → ID 這張表標為 Index（後面再加的 Senator_1 → ID 則是 Index_2）；老師說「州名變成 index、ID 變成 key」，指的也是這個關係：州名是查詢的入口，查到的 ID 拿去當其他表的 key。\n\n#### 3. 例子：在這幾張表裡查 Arizona\n1. 先在 State 表用「Arizona」當 key 查，得到 value 3。\n2. 這個 value 3 再當下一張表的 key：\n  - 查 Population，得到 6,553,255；\n  - 查 Area，得到 113,998；\n  - 查 Senator_1，得到 Boozman。\n\n- **比喻**：像先在通訊錄用名字查到學號，再拿學號去成績表、社團表各查一次。\n\n**一句話記住**：把 relational table 拆成多張兩欄的 KV table：先用州名查到 ID，再拿這個 ID 當 key 去查其他欄位。"},{"key":"p10","first":195,"last":225,"chapter":"KV-store與relational table：每個欄位一張表，就是column-based storage","heading":"為什麼 KV 版本讀得比較少","text":"這段在講：拆成 KV table 的好處：查詢時只讀需要的那一欄，不必把整張表讀上來；讀得少，memory 與 storage 的存取就更有效率。\n\n| 比較 | Relational database | KV 的版本 |\n|---|---|---|\n| 一開始讀什麼 | 整張資料表 | 只讀需要的那個欄位 |\n| 怎麼得到結果 | 依照給的 condition 去 filter（篩選），篩完才把結果呈現給你 | 給州名當 key，index system 找到對應的欄位，把這個欄位的資料讀出來就好 |\n\n- **例子**：如果要找人口數大於某個條件的州，只要 scan Population 那張 table，不必把其他欄位一起讀上來。\n- **比喻**：relational 的做法像把每一州的整張資料卡都翻出來，再挑出符合條件的；KV 的做法像只拿出「人口數」那一本名冊從頭看一遍。\n- **結果**：KV 的版本**不必讀整張表**，資料讀取量變少，memory 與 storage 的 access 就更有效率。\n- **承接前面**：「另一個理由：存取效率」說 key-value store 的存取效率比較好，這裡就是原因之一。\n\n**一句話記住**：relational database 查詢時先讀整張表再篩；KV 的版本只讀需要的那一欄，讀得少，存取就更有效率。"},{"key":"p11","first":226,"last":247,"chapter":"KV-store與relational table：每個欄位一張表，就是column-based storage","heading":"Column-based 與 row-based：資料怎麼排、怎麼讀","text":"這段在講：前面「每個欄位一張表」的做法有個正式名稱，叫 column-based storage；它和舊式 DBMS 的 row-based 存法，差在資料怎麼排、怎麼讀。可以拆成 2 個重點：\n\n#### 1. 兩種存法\n- **Column-based storage**（以欄為單位的儲存）：KV table 依每一個 field（column）分開存資料，所以 KV table 其實就是 column-based storage。\n- **Row-based access**（以一整筆資料、也就是一列為單位）：之前的 DBMS 是一整張表，index 1 這筆資料的所有屬性存在一起，下一筆資料的所有屬性又存在一起，一次存取的是一整筆資料。\n- **投影片原句**：「KV-tables are used for column-based storage, as opposed to row-based storage typical in older DBMS」，意思是 KV table 用來做 column-based storage，和舊式 DBMS 常見的 row-based storage 相對。\n\n| 比較 | Row-based（之前的 DBMS） | Column-based（KV table） |\n|---|---|---|\n| 存在一起的是 | 一整筆資料的所有屬性 | 同一個 field（column）的資料 |\n| 要搜尋時 | 必須把每一筆資料讀出來，再看裡面的那個欄位 | 只讀需要的那個 column 就能存取 |\n\n#### 2. 最大的差別：存取的方式\n- 兩者最大的差別在於**資料存取、拜訪的方式**。\n- **比喻**：延續前面資料卡與名冊的說法：row-based 像每一州一張資料卡（州名、人口、面積都寫在同一張）；column-based 像每個欄位一本名冊（一本全是人口、一本全是面積）。要查所有州的人口，前者得翻遍每一張卡，後者只要翻人口那一本。\n\n**一句話記住**：row-based 把一筆資料的所有欄位存在一起；column-based（KV table）把同一欄的資料存在一起，查詢時只讀需要的欄。"},{"key":"p12","first":248,"last":254,"chapter":"KV-store與relational table：每個欄位一張表，就是column-based storage","heading":"再加一個 index：用參議員名字也能查","text":"這段在講：同一份資料可以多建幾個查詢入口：除了州名，也可以用參議員的名字來查；換句話說，key 可以是任何 object。\n\n- **怎麼做**：再加一張 Senator_1 → ID 的 KV table（圖中的 Index_2）：\n  1. 用參議員名字當 key，查到 ID；\n  2. 再用這個 ID 去查其他欄位。\n- **承接前面**：原本的入口是 State → ID 這張 Index，這裡多了第二個入口。\n- **它代表什麼**：**key 可以設成任何 object**，只要它放在 key-value store 的 database 裡，就能找到對應的 value 欄位。\n- **比喻**：像一本書後面除了「人名索引」，再多做一份「地名索引」：入口不同，最後都翻到同一頁。\n\n**一句話記住**：多建一張「新的 key → ID」的表，就多一個查詢入口；key 可以是任何 object。"},{"key":"p13","first":255,"last":266,"chapter":"Key-value store的應用與系統","heading":"Key-value store 的應用：每個服務都是 key → value","text":"這段在講：key-value store 不只是課本上的例子，很多大型服務都在用；每個例子都可以寫成「key → value」。\n\n- **老師提醒**：老師說**現在的 database 大部分都用 KV 的方式存資料**。\n\n| 應用 | Key（拿什麼查） | Value（查到什麼） |\n|---|---|---|\n| Amazon | customerID | customer profile（購買紀錄、信用卡等；老師另提到銷售紀錄與商品資訊） |\n| Facebook、Twitter | UserID | user profile（發文紀錄、照片、朋友等） |\n| iCloud／iTunes | 電影或歌曲名稱 | 電影、歌曲 |\n| Distributed file system（分散式檔案系統；老師舉的是 Hadoop 的 HDFS） | Block ID | Block（資料區塊） |\n\n- **白話說**：看一個系統時，先問「它拿什麼當 key、查到的 value 是什麼」，就抓到它怎麼存資料。\n\n**一句話記住**：Amazon 用 customerID、Facebook／Twitter 用 UserID、iCloud／iTunes 用電影或歌曲名稱、distributed file system 用 Block ID 當 key。"},{"key":"p14","first":267,"last":283,"chapter":"Key-value store的應用與系統","heading":"Key-value store 的系統例子：GFS、Dynamo、RocksDB、LevelDB…","text":"這段在講：實際的 key-value store 系統有哪些，分別屬於哪家公司；其中 RocksDB 和 LevelDB 是老師額外補充的。\n\n| 公司／專案 | 系統 | 白話解釋 |\n|---|---|---|\n| Google、Hadoop | Google File System、HDFS | 前面說過：GFS 把 file path encode 成 index，用它找 file 與 chunkserver 之間的對應 |\n| Amazon | Dynamo | Amazon.com 內部、支撐購物車的 key-value store |\n| Amazon | S3 | 投影片寫 Simple Storage System；Amazon 的正式名稱是 Simple Storage Service |\n| Meta | Cassandra | 投影片說是 Facebook 的 distributed data management system（分散式資料管理系統） |\n| Meta | RocksDB（老師補充） | 由 Meta 釋出，是很多 database 設計最基礎的原型，很多 database system 也會拿 RocksDB 來比較 |\n| Google | LevelDB（老師補充） | Google 的 key-value store；後面會講到它用 LSM-tree 維護 index |\n| Google | BigTable | 投影片把 BigTable、HBase、Hypertable 並列為 distributed, scalable data storage（分散式、可擴充的資料儲存） |\n\n> **整理補充**：HBase、Hypertable 是仿照 BigTable 的開源系統，不是 Google 的產品。\n\n> **注意**：老師說 Google「用 LevelDB 建出 Bigtable、HBase 跟 Hypertable」，和上面的整理補充說法不同，這點尚待核對。\n\n投影片另外還列了：\n\n- **Memcached**：存放小塊任意資料的 in-memory key-value store（資料放在記憶體裡）。\n- **eDonkey／eMule**：peer-to-peer（點對點）分享系統。\n\n**一句話記住**：有非常多開放原始碼的 key-value store，都被拿來做資料儲存；Amazon 有 Dynamo、S3，Meta 有 Cassandra、RocksDB，Google 有 LevelDB、BigTable。"},{"key":"p15","first":284,"last":306,"chapter":"維護key到value的對應：B-tree、LSM-tree與hash","heading":"Index 要有人維護：B-tree、LSM-tree 與 hash","text":"這段在講：key-value store 表面上只有 put 和 get，真正費工的是在背後維護「key → value」的 index；做法有好幾類，這堂先用 hash 當例子。可以拆成 2 個重點：\n\n#### 1. 真正的工作：維護 index\n- **它是什麼**：Key-value store 真正的工作在於**維護 key 與 value 之間的 index**，也就是前面「Key 的大小與 key management」說的 key management。\n- **怎麼運作**：給你一個 index（key），再給你一個 value，database system 就要建立兩者的關係；之後再給同一個 index，就能找出同一個 value。\n- **白話說**：承接前面置物櫃的比喻：櫃子本身不難，難的是那份「櫃號 → 東西在哪」的清單，要隨時正確、而且好查。\n\n#### 2. 維護 index 的幾類做法\n\n| 做法 | 白話解釋 | 例子 |\n|---|---|---|\n| B-tree、B+ tree | 把 key 排好放進多層的樹，從樹根一路往下找 | — |\n| **LSM-tree**（Log-Structured Merge Tree，日誌結構合併樹） | 第 1 講講過：新資料先放記憶體，滿了寫到磁碟，再一層一層往下合併 | LevelDB 用的就是它 |\n| **Hash**（雜湊） | 用 hash function 把 key 算成一個值，依這個值決定資料放哪裡 | 這堂的例子 |\n\n- **共同點**：這些 solution 切入的面向不同，但都是在維護 key 與 value 之間的對應關係。\n\n**一句話記住**：key-value store 的核心是維護 key → value 的 index；做法有 B-tree／B+ tree、LSM-tree（LevelDB）與 hash，這堂先講 hash。"},{"key":"p16","first":307,"last":330,"chapter":"維護key到value的對應：B-tree、LSM-tree與hash","heading":"用 hash 把 key 分到不同機器：distributed hash table","text":"這段在講：用 hash 管理 key 時，怎麼把資料分散到很多台機器上：metadata server 只要放一張「hash 值的範圍 → 哪台機器」的對照表。可以拆成 3 個重點：\n\n#### 1. Distributed hash table（DHT，分散式雜湊表）\n- **它是什麼**：Key-value store 也叫 **distributed hash table**，主要想法是**把一整組 key-value 分割到很多台機器上**。\n- **為什麼可行**：承接前面「為什麼用 key-value store：scalability（可擴充性）」：key-value store 很容易擴充到不同的機器上，用 hash 管理也一樣。\n\n#### 2. Hash range mapping table 怎麼運作（以 GFS 為例）\n在 metadata server 上建一張 **hash range mapping table**（hash 值範圍對照表）：\n\n1. 給一個 file path，先 encode 成 string。\n2. 用 hash function（把一串資料算成一個數值的函數）算出這個 string 的 hash 值。\n3. 看 hash 值落在 table 的哪一段（segment）；每一段對應一台 chunkserver。\n4. Metadata server 只要回傳那台 chunkserver 的資訊就可以。\n\n- **比喻**：像考場分配：先看准考證號落在哪個號碼區間，就知道要去哪間教室。hash 值就是那個號碼，每一段區間對應一台 chunkserver。\n\n> **整理補充**：（假設例子）假設 hash 值落在 0–999，table 把 0–249 對到 chunkserver 1、250–499 對到 chunkserver 2、500–749 對到 chunkserver 3、750–999 對到 chunkserver 4。某個 file path 算出的 hash 值是 612，落在 500–749 這一段，metadata server 就回傳 chunkserver 3。\n\n#### 3. 這就是最簡單的 DHT\n- 決定怎麼存 hash，再依 hash 值把資料切到不同的 chunkserver 上。\n\n**一句話記住**：DHT 用 hash 值的範圍決定資料放在哪台機器：算出 hash 值 → 查它落在哪一段 → 回傳那台 chunkserver。"},{"key":"p17","first":331,"last":347,"chapter":"維護key到value的對應：B-tree、LSM-tree與hash","heading":"所有 index 方法都要回答的兩個問題","text":"這段在講：除了 hash 還有其他 index 方法，但每一種要解決的問題都一樣：put 時資料放哪裡、get 時怎麼找回來。\n\n投影片上的 **Key Questions**：\n\n| 操作 | 要回答的問題 | 老師的說法 |\n|---|---|---|\n| `put(key, value)` | 新的（key, value）要存在哪裡？ | key-value store 的 metadata 要怎麼維護、要存在哪裡 |\n| `get(key)` | 給一個 key 時，要怎麼找到對應的 value 並回傳？ | 怎麼找到相對應的 value 去做 return |\n\n- **白話說**：這兩題就是前面「put 與 get：把東西存進去、拿出來」那兩個 interface 背後的問題；之後比較不同的 index 方法時，就看它怎麼回答這兩題。\n- **老師提醒**：前面的 hash table 只是簡單的範例；後面會介紹不同的 index 系統與各自的優缺點，最後講現在比較常用的 **LSM index**。\n\n**一句話記住**：每種 index 方法都在回答兩題：put 放哪裡、get 怎麼找；hash 只是最簡單的範例，最後會講常用的 LSM index。"},{"key":"p18","first":348,"last":362,"chapter":"Directory-based architecture：put(K14, V14)與get(K14)","heading":"Directory-based architecture：由 directory 記住 key 在哪個 node","text":"這段在講：一種分工的架構：由一個 directory（目錄）節點專門記「哪個 key 放在哪台機器」，資料本身則放在各台 storage node 上；前面的 hash range mapping table，就是 directory 記這份對應的一種方式。可以拆成 2 個重點：\n\n#### 1. 角色分工\n- **它是什麼**：**Directory-based architecture**（以目錄為基礎的架構）讓一個 node 維護 key 與存放 value 的機器（node）之間的 mapping。\n- **用 hash 時**：承接前面的 hash range mapping table：metadata server 上的 hash table 存的是每個 key range 落在哪一個 storage node。\n\n| 角色 | 記什麼 | 白話解釋 |\n|---|---|---|\n| Master／Directory | key（一般存的是 hash 之後的範圍）→ 哪一個 storage node | 只記位置的目錄，就是 metadata server |\n| Storage node（N2、N3、N50…） | key 與 value 本身 | 真正存資料的機器 |\n\n- **比喻**：沿用考場分配：分配表只寫「哪個號碼區間在哪間教室」，考生本人在教室裡；directory 就是那張分配表，storage node 就是教室。\n\n#### 2. 圖上的例子\n\n| Key | Master／Directory 記的 node | 該 node 存的資料 |\n|---|---|---|\n| K5 | N2 | K5 V5 |\n| K14 | N3 | K14 V14 |\n| K105 | N50 | K105 V105 |\n\n- **老師提醒**：圖上的表直接列出 key，但**一般不會直接存 key 本身，而是存 hash 之後的範圍**。\n\n**一句話記住**：directory 只記「key（一般是 hash 之後的範圍）→ storage node」，資料本身放在各個 storage node 上。"},{"key":"p19","first":363,"last":381,"chapter":"Directory-based architecture：put(K14, V14)與get(K14)","heading":"put(K14, V14)：先 hash，再問 master，最後寫進 N3","text":"這段在講：寫入一筆資料的完整順序；重點是 master 收到的不是原本的 key，而是 key 經過 hash 之後的 hash key。可以拆成 2 個重點：\n\n#### 1. 正確、正常的流程\n老師在圖旁寫下這個順序：`key → hash(key) → hash key`\n\n1. **Key 是 input**：例如 K14。\n2. **先 hash**：K14 經過 hash，產生另一個 **hash key**（也就是 key 的 hash 值）。\n3. **交給 master**：**這個 hash key 才是 master（metadata server）的 input**；metadata server 用它找到對應的 storage node，例如 N3。\n4. **寫入**：要把 K14 存到 N3，就把 K14 的資訊（K14 與 V14）交給 N3。因為這裡是 put，找到 storage node 之後就在那裡寫入。\n\n- **比喻**：沿用考場分配：先用固定的規則把 K14 換成一個准考證號（hash key），拿號碼去查分配表（master），查出是哪間教室（N3），再把這筆資料送進那間教室。\n\n#### 2. 投影片的箭頭\n- `put(K14, V14)` 先送到 Master／Directory，再由它把 `put(K14, V14)` 轉給 N3。\n- **和前面的差別**：「用 hash 把 key 分到不同機器：distributed hash table」的 GFS 例子，是 metadata server 回傳 chunkserver 的資訊；這張圖則是由 master 把請求轉給 N3。兩種方式的名稱見「整理：directory-based architecture，以及下一講要講什麼」。\n- 這是利用 hash 做寫入的簡單方式。\n\n**一句話記住**：put 時 key 先經過 hash，hash key 交給 master 查出 storage node（N3），再把 K14 與 V14 交給 N3 寫入。"},{"key":"p20","first":382,"last":395,"chapter":"Directory-based architecture：put(K14, V14)與get(K14)","heading":"get(K14)：用同一個 hash 找到 N3，再取出 V14","text":"這段在講：讀取時走的路和寫入一樣，只是改用 get；關鍵是要用同一個 hash，才會找到當初存資料的那台 storage node。\n\n- **怎麼運作**：\n  1. K14 先經過**同一個 hash**，產生 hash key。\n  2. 用 hash key 找到 K14 對應的 storage node（N3），把 get 交給它。\n  3. N3 在自己的 table 裡找 K14 的位置，取出對應的 value（V14）。\n- **為什麼要同一個 hash**：承接前面 put 的流程：put 時 K14 是依 hash key 被放到 N3，get 時用同一個 hash 才會得到同一個 hash key，找回同一台 N3。\n- **比喻**：同一個名字用同一個規則換號碼，一定得到同一個准考證號；查同一張分配表，就會對到同一間教室。\n- 圖上的 `get(K14)` 講的就是這個流程。\n\n**一句話記住**：get 用和 put 同一個 hash 找到同一台 storage node，再由那台 node 在自己的 table 裡取出 value。"},{"key":"p21","first":396,"last":408,"chapter":"Directory-based architecture：put(K14, V14)與get(K14)","heading":"整理：directory-based architecture，以及下一講要講什麼","text":"這段在講：把 directory-based architecture 收成一句話，並預告下一講：directory 把請求導到 storage node 的兩種方式（recursive 與 iterative query），以及之後的課程內容。可以拆成 3 個重點：\n\n#### 1. Directory-based architecture 的整體流程\n1. 給一個 key，key 先經過 hash。\n2. hash 出來的值會落在某一個範圍裡。\n3. **落在同一個範圍的 key 都放在同一個 storage node**。\n4. directory 再把你導到那個 node。\n\n- **比喻**：還是考場分配：號碼落在同一個區間的考生，都在同一間教室。\n\n#### 2. 兩種「導過去」的方式：recursive 與 iterative query\n\n> **投影片補充（本堂未講解）**：下一頁投影片畫的是 `get(K14)`：請求由 Master／Directory 轉給 N3，V14 也經 Master／Directory 傳回。像前面 `put(K14, V14)` 的箭頭、以及這張 `get(K14)` 圖這樣由 master 轉送請求的方式，下一講（第 5 講）的投影片稱為 **recursive query**；另一種是 **iterative query**，由 master 把 node 告訴發出請求的一端，讓它自己去聯絡 node。\n\n- **比喻**：recursive 像服務台幫你打電話把事情問好、再把答案轉告你；iterative 像服務台只告訴你該去哪個窗口，你自己過去辦。\n\n> **推論**：前面第 6 章「用 hash 把 key 分到不同機器：distributed hash table」的 GFS 例子，是 metadata server 回傳 chunkserver 的資訊，比較接近 iterative query。\n\n#### 3. 下一講與之後的課\n這週的課到這裡結束。下次會先把 key-value store 講完，投影片接下來是：\n\n- iterative 與 recursive query 的比較；\n- fault tolerance（容錯：有機器壞掉時系統仍能運作）；\n- ISAM tree（一種樹狀的 index 結構）與 LevelDB 的 LSM-tree。\n\n之後再講 data deduplication（重複資料刪除：相同的資料只存一份），以及和 LLM 相關的 memory 與 storage 內容。\n\n**一句話記住**：directory-based architecture 就是 key 先 hash，同一範圍的 key 放在同一台 storage node，再由 directory 導過去。"}]}</script>
+<script>
+// explain-view:start
+// Site feature (user request, 2026-12-08): a button opens a side-by-side view, the 閱讀稿 (the lecturer's words,
+// cleaned up) on the left and the plain-language explanation of the matching notes section on the right.
+// Section-to-section in both directions: the view opens at the notes section being read (or the one whose 白話
+// button was pressed), and leaving it shows the notes section that was being read in the view.
+// Hovering (or tapping) a 閱讀稿 sentence in the view shows its corrected originals, with its own 原話提示 on/off
+// button that shares the reader's setting (user request, 2026-12-08).
+// Runs only on lectures whose page carries #explain-data; rows follow the editorial paragraphs' source-ID ranges.
+(()=>{
+ const dataEl=document.getElementById('explain-data');
+ if(!dataEl||typeof DATA==='undefined')return;
+ const items=JSON.parse(dataEl.textContent).items,KEY='lecturethread:explain-view',h=s=>esc(String(s??''));
+ const owner=id=>{let lo=0,hi=items.length-1,ans=0;while(lo<=hi){const m=(lo+hi)>>1;if(items[m].first<=id){ans=m;lo=m+1;}else hi=m-1;}return ans;};
+ const view=document.createElement('section');view.id='explain-view';view.hidden=true;view.setAttribute('aria-label','白話對照');
+ document.body.append(view);
+ const button=document.createElement('button');button.id='explain-toggle';button.type='button';button.textContent='白話對照';
+ button.title='左邊閱讀稿、右邊白話解說，從目前這段開始';button.setAttribute('aria-pressed','false');
+ const nav=document.getElementById('toggle-nav');if(nav)nav.before(button);else document.querySelector('header')?.append(button);
+ let built=false,pinned=false,openedRow=-1;
+ const body=()=>view.querySelector('.ex-body'),cols=()=>view.querySelector('.ex-cols');
+ // 原話提示 in the view: each 閱讀稿 sentence is a .reading-sentence, so the reader's own hover popup shows its
+ // corrected originals; the view's button shares the reader's on/off setting (sourcePeekOn, togglePeek).
+ const hasPeek=typeof showSourcePeek==='function'&&typeof togglePeek==='function'&&typeof sourcePeekOn!=='undefined';
+ const sentences=(rows,zh)=>rows.map(s=>`<span class="reading-sentence ex-sentence"${zh?' data-reading-language="zh-Hant"':''} data-sentence-ids="${s.source_ids.join(',')}" data-return="${s.source_ids[0]}">${h(s.text)}</span>`).join('');
+ function syncPeek(){
+  const b=view.querySelector('#ex-peek');if(!b)return;
+  b.textContent=`原話提示：${sourcePeekOn?'開':'關'}`;b.setAttribute('aria-pressed',String(sourcePeekOn));
+  b.title=sourcePeekOn?'滑過或點左邊閱讀稿的句子時顯示校訂原話；按此關閉':'目前不顯示校訂原話；按此開啟';
+ }
+ const peekShownHere=()=>hasPeek&&typeof peekSentence!=='undefined'&&peekSentence&&view.contains(peekSentence);
+ function build(){
+  const rows=items.map(it=>({it,paras:[]}));
+  for(const rp of DATA.reading_paragraphs||[])rows[owner(rp.source_ids[0])].paras.push(rp);
+  let html='<div class="ex-head"><div class="ex-title"><strong>白話對照</strong><span>左邊是老師的話（閱讀稿），右邊是白話解說</span></div>'+
+   '<select id="ex-chapter" aria-label="跳到章節"></select>'+(hasPeek?'<button type="button" id="ex-peek" aria-pressed="true"></button>':'')+
+   '<button type="button" id="ex-close" title="回到講義，停在你正在看的這段">回到講義</button></div>'+
+   '<div class="ex-body" tabindex="-1"><div class="ex-cols" aria-hidden="true"><span>閱讀稿（老師的話）</span><span>白話解說</span></div>';
+  let chapter=null,ci=-1;const options=[];
+  rows.forEach((row,k)=>{
+   if(row.it.chapter!==chapter){chapter=row.it.chapter;ci++;options.push(`<option value="${ci}">${h(chapter)}</option>`);
+    html+=`<h2 class="ex-chapter" id="ex-ch-${ci}">${h(chapter)}</h2>`;}
+   const read=row.paras.map(rp=>{
+    const t=DATA.transcript[rp.source_ids[0]],time=t?stamp(t.start):'';
+    const en=rp.sentences?.length?rp.sentences:[{text:rp.text,source_ids:rp.source_ids}];
+    const zh=rp.text_zh?(rp.sentences_zh?.length?rp.sentences_zh:[{text:rp.text_zh,source_ids:rp.source_ids}]):null;
+    return `<div class="ex-para"><div class="ex-time">${time}</div><p>${sentences(en)}</p>${zh?`<p class="ex-zh"><span class="ex-zh-label">中譯</span>${sentences(zh,true)}</p>`:''}</div>`;}).join('');
+   html+=`<div class="ex-row" data-row="${k}"><div class="ex-read">${read||'<p class="ex-empty">（這段沒有對應的閱讀稿）</p>'}</div>`+
+    `<div class="ex-note"><div class="ex-note-head"><h3>${h(row.it.heading)}</h3><button type="button" class="ex-goto" data-goto-row="${k}" title="回到講義的這一段">看講義這段</button></div>`+
+    `<div class="note-md">${notesHTML(row.it.text)}</div></div></div>`;
+  });
+  view.innerHTML=html+'</div>';
+  const select=view.querySelector('#ex-chapter');select.innerHTML=options.join('');
+  select.addEventListener('change',()=>{pinned=false;view.querySelector('#ex-ch-'+select.value)?.scrollIntoView({block:'start'});});
+  view.querySelector('#ex-close').addEventListener('click',()=>close(anchorRow()));
+  view.querySelector('#ex-peek')?.addEventListener('click',()=>{togglePeek();syncPeek();});
+  view.addEventListener('click',e=>{
+   // A sentence click stays in the view (the reader would return to the notes behind it); a tap toggles the popup.
+   const s=e.target.closest?.('.ex-sentence');
+   if(s){e.stopPropagation();if(hasPeek&&sourcePeekOn&&lastPointer!=='mouse'){if(s===peekSentence)hideSourcePeek();else showSourcePeek(s,false);}return;}
+   const b=e.target.closest?.('[data-goto-row]');if(b)close(Number(b.dataset.gotoRow));
+  });
+  body().addEventListener('scroll',syncChapter,{passive:true});
+  built=true;
+ }
+ function syncChapter(){
+  const select=view.querySelector('#ex-chapter'),heads=[...view.querySelectorAll('.ex-chapter')];
+  const top=body().getBoundingClientRect().top+60;
+  let cur=0;heads.forEach((el,k)=>{if(el.getBoundingClientRect().top<=top)cur=k;});
+  if(select.value!==String(cur))select.value=String(cur);
+ }
+ // The row being read in the view: the one under a line a quarter of the way down (as the reader tracks notes).
+ function anchorRow(){
+  const r=body().getBoundingClientRect(),line=r.top+(cols().offsetHeight||0)+Math.min(160,body().clientHeight*.25);
+  let best=0,dist=Infinity;
+  view.querySelectorAll('.ex-row').forEach(el=>{const b=el.getBoundingClientRect();
+   const d=b.top<=line&&b.bottom>=line?0:Math.min(Math.abs(b.top-line),Math.abs(b.bottom-line));if(d<dist){dist=d;best=Number(el.dataset.row);}});
+  return best;
+ }
+ // The notes section being read: the reader tracks it in state.paragraph of state.segment.
+ function readerRow(){
+  const s=DATA.segments[state.segment],sec=s?.sections?.[Math.max(0,state.paragraph)];
+  const id=sec?.source_ids?.[0];
+  return Number.isInteger(id)?owner(id):0;
+ }
+ // Where a row's notes section is shown: stay in the current segment if it holds part of it, else the segment
+ // whose section is exactly this paragraph (the chapter page), else any segment holding part of it.
+ function locate(it){
+  const within=x=>x.source_ids?.length&&x.source_ids[0]>=it.first&&x.source_ids[x.source_ids.length-1]<=it.last;
+  const cur=DATA.segments[state.segment],ci=cur?cur.sections.findIndex(within):-1;
+  if(ci>=0)return {seg:state.segment,i:ci};
+  for(const test of [x=>x.source_ids?.[0]===it.first&&x.source_ids[x.source_ids.length-1]===it.last,within])
+   for(let k=0;k<DATA.segments.length;k++){const j=DATA.segments[k].sections.findIndex(test);if(j>=0)return {seg:k,i:j};}
+  return null;
+ }
+ function goToNotes(row){
+  const loc=locate(items[row]);if(!loc)return;
+  if(loc.seg!==state.segment)showSegment(loc.seg);
+  const pane=document.getElementById('notes-scroll'),el=pane?.querySelector(`.lesson[data-paragraph="${loc.i}"]`);
+  if(!el)return;
+  pane.scrollTop+=el.getBoundingClientRect().top-pane.getBoundingClientRect().top-8;
+  setParagraph(loc.i);
+  el.classList.add('ex-landed');setTimeout(()=>el.classList.remove('ex-landed'),1800);
+ }
+ function open(row){
+  if(!built)build();
+  view.hidden=false;document.body.classList.add('explain-open');button.setAttribute('aria-pressed','true');
+  try{localStorage.setItem(KEY,'on');}catch{}
+  if(hasPeek)syncPeek();
+  openedRow=row??readerRow();pinned=true;jump();body().focus({preventScroll:true});
+  // Fonts and late layout can shift rows after the first jump; jump again once they settle, unless the reader scrolled.
+  document.fonts?.ready.then(()=>{if(pinned&&!view.hidden)jump();});requestAnimationFrame(()=>{if(pinned&&!view.hidden)jump();});
+ }
+ function close(row){
+  if(peekShownHere())hideSourcePeek();
+  view.hidden=true;document.body.classList.remove('explain-open');button.setAttribute('aria-pressed','false');
+  try{localStorage.setItem(KEY,'off');}catch{}
+  // Untouched view: the reader is still where it was. Otherwise show the notes section that was being read.
+  if(!(pinned&&row===openedRow))goToNotes(row);
+ }
+ function jump(){
+  const narrow=matchMedia('(max-width:820px)').matches,top=document.querySelector('header')?.getBoundingClientRect().bottom||0;
+  view.style.top=(narrow?0:Math.max(0,top))+'px';
+  const rowEl=view.querySelector(`.ex-row[data-row="${openedRow}"]`);
+  const target=rowEl?.previousElementSibling?.classList.contains('ex-chapter')?rowEl.previousElementSibling:rowEl;
+  const b=body();b.scrollTop=0;if(target)b.scrollTop=target.offsetTop-b.offsetTop-(cols().offsetHeight||0)-(narrow?8:0);
+  syncChapter();
+ }
+ for(const type of ['wheel','touchstart','keydown','pointerdown'])view.addEventListener(type,()=>{pinned=false;},{passive:true});
+ addEventListener('load',()=>{if(pinned&&!view.hidden)jump();});
+ button.addEventListener('click',()=>view.hidden?open():close(anchorRow()));
+ // Capture phase: while the view is open, Escape only closes it (the reader's own Escape would fold the 閱讀稿 behind it).
+ // With an original-words popup open, Escape closes only the popup.
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!view.hidden){e.stopPropagation();if(peekShownHere())hideSourcePeek();else close(anchorRow());}},true);
+ // A 白話 button on every notes section opens the view at exactly that section.
+ function addSectionButtons(){
+  document.querySelectorAll('.lesson-actions:not([data-explain-ready])').forEach(actions=>{
+   actions.dataset.explainReady='1';const i=Number(actions.closest('.lesson')?.dataset.paragraph);
+   const sec=DATA.segments[state.segment]?.sections?.[i];if(!Number.isInteger(sec?.source_ids?.[0]))return;
+   const b=document.createElement('button');b.type='button';b.className='explain-section';b.textContent='白話';
+   b.title='在白話對照裡看這一段';b.addEventListener('click',()=>{setParagraph(i);open(owner(sec.source_ids[0]));});
+   actions.append(b);
+  });
+ }
+ new MutationObserver(addSectionButtons).observe(document.getElementById('reading')||document.body,{childList:true,subtree:true});
+ addSectionButtons();
+ try{if(localStorage.getItem(KEY)==='on')open();}catch{}
+})();
+// explain-view:end
+
+</script>
+</body></html>
