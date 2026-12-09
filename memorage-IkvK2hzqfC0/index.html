@@ -1422,7 +1422,8 @@ if(!DATA.read_only)restoreDrafts();
 const initial=Number(location.hash.match(/^#seg-(\d+)$/)?.[1]||1)-1;
 showSegment(Math.max(0,Math.min(initial,DATA.segments.length-1)));
 window.addEventListener('pagehide',saveVideoState);
-restoreVideoState();
+// Deferred: restoring can open the YouTube player, whose loader state (youtubeAPI) is declared further down.
+setTimeout(restoreVideoState);
 setTranscript(transcriptOpen,false,false);
 if(!DATA.read_only)loadManualEdits();
 
