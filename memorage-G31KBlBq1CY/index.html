@@ -527,7 +527,7 @@ function persistLayoutPreferences(){
 }
 
 let manualEdits=DATA.manual_edits?.edits||{}, editDrafts={}, draftBases={}, speakingSource=-1;
-let speakingReadingSentence=null,lastAutoFollowTarget=null;
+let speakingReadingSentence=null,lastAutoFollowTarget=null,speakingPaused=false;
 let storeRevision=DATA.manual_edits?.revision||null, storeToken=null, storeReady=false, draftsDurable=true;
 const savingEdits=new Set();
 function persistDrafts(){
@@ -734,7 +734,7 @@ function scrollPlaybackSentence(force=false){
  // A partially visible long sentence must not repeatedly snap back to its beginning.
  if(bottom>top&&(force||r.bottom<=top||r.top>=bottom))pane.scrollTo({top:Math.max(0,pane.scrollTop+r.top-top-Math.min(80,(bottom-top)*.2)),behavior:typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
-function updateSpeaking(time){
+function updateSpeaking(time,paused=false){
  if(time!==null&&Number.isFinite(time)&&DATA.alignment?.startsWith('editorial-')){
   const at=playbackRange&&!playbackRange.free?Math.min(time,playbackRange.end-.001):time;
   syncReadingSlide({time:at});
@@ -753,8 +753,8 @@ function updateSpeaking(time){
   return sources.length&&at>=Math.min(...sources.map(t=>t.start))&&at<Math.max(...sources.map(t=>t.end));
  })||null;
  if(time===null)lastAutoFollowTarget=null;
- if(speakingSource===id&&speakingReadingSentence===readingSentence)return;
- speakingSource=id;
+ if(speakingSource===id&&speakingReadingSentence===readingSentence&&speakingPaused===paused)return;
+ speakingSource=id;speakingPaused=paused;
  speakingReadingSentence=readingSentence;
  updateFollowControl();
  document.querySelectorAll('.utterance').forEach(row=>{
@@ -763,7 +763,7 @@ function updateSpeaking(time){
   if(active)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current');
  });
  readingSentences.forEach(s=>{if(s.dataset?.sentenceIds)s.classList.toggle('is-speaking',!!readingSentence&&s.dataset.sentenceIds===readingSentence.dataset.sentenceIds);});
- const status=$('#speaking-status');if(status)status.textContent=id<0?'':`正在播放 ${stamp(DATA.transcript[id].start)} 的原句`;
+ const status=$('#speaking-status');if(status)status.textContent=id<0?'':`${paused?'已暫停在':'正在播放'} ${stamp(DATA.transcript[id].start)} 的原句`;
  if((id>=0||readingSentence)&&state.follow&&!document.activeElement?.closest?.('textarea,input,select,[contenteditable],.transcript-editor')&&!Object.keys(editDrafts).length){
   scrollPlaybackSentence();
  }
@@ -1118,7 +1118,7 @@ function playRange(start,end,label,audioSlot=null,resume=null){
   clearTimeout(playbackTimer);playbackTimer=null;
   const finish=stopAt();
   if(playbackRange.free&&!v.seeking)syncPlaybackPosition(v.currentTime);
-  updateSpeaking(!v.paused&&!v.seeking?v.currentTime:null);
+  updateSpeaking(v.seeking||v.ended?null:v.currentTime,v.paused);
   if(playbackRange.free||v.seeking)return;
   if(v.currentTime>=finish){
    rangeFinished=true;v.pause();
@@ -1131,7 +1131,8 @@ function playRange(start,end,label,audioSlot=null,resume=null){
   }
  };
  v.ontimeupdate=v.onplaying=v.onratechange=boundary;
- v.onpause=v.onended=()=>{if(isCurrent()){clearTimeout(playbackTimer);playbackTimer=null;updateSpeaking(null);}};
+ v.onpause=()=>{if(isCurrent()){clearTimeout(playbackTimer);playbackTimer=null;updateSpeaking(v.seeking||v.ended?null:v.currentTime,true);}};
+ v.onended=()=>{if(isCurrent()){clearTimeout(playbackTimer);playbackTimer=null;updateSpeaking(null);}};
  v.onseeking=()=>{
   if(!isCurrent())return;
   clearTimeout(playbackTimer);playbackTimer=null;updateSpeaking(null);
@@ -1482,7 +1483,8 @@ async function playYouTubeRange(start,end,label,resume=null){
      // The rate only sticks once the video is cued (5) or playing (1).
      if(pendingRate&&[1,5].includes(event.data)){event.target.setPlaybackRate(pendingRate);pendingRate=null;}
      if(event.data===1){if(finished){playbackRange.free=true;finished=false;}message.textContent='';}
-     else updateSpeaking(null);
+     else if(event.data===2)updateSpeaking(event.target.getCurrentTime(),true);
+     else if(event.data!==3)updateSpeaking(null);
     },
     onError:()=>{if(request===playbackRequest)message.textContent='此影片無法嵌入播放，請使用「在 YouTube 開啟」。';}
    }});
