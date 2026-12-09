@@ -730,9 +730,10 @@ function scrollPlaybackSentence(force=false){
  const pane=$('#sources');if(!target||!pane.clientHeight)return;
  if(!force&&target===lastAutoFollowTarget)return;
  lastAutoFollowTarget=target;
- const r=target.getBoundingClientRect(),p=pane.getBoundingClientRect(),top=p.top+$('.transcript-header').offsetHeight+12,bottom=p.bottom-12;
- // A partially visible long sentence must not repeatedly snap back to its beginning.
- if(bottom>top&&(force||r.bottom<=top||r.top>=bottom))pane.scrollTo({top:Math.max(0,pane.scrollTop+r.top-top-Math.min(80,(bottom-top)*.2)),behavior:typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ const r=target.getBoundingClientRect(),p=pane.getBoundingClientRect(),top=p.top+$('.transcript-header').offsetHeight+12,bottom=p.bottom-12,lead=Math.min(80,(bottom-top)*.2);
+ // Follow a sentence that is off screen or cut off at the bottom edge; one that already starts
+ // near the top stays put, so a partially visible long sentence never snaps back to its beginning.
+ if(bottom>top&&(force||r.bottom<=top||r.top>=bottom||(r.bottom>bottom&&r.top>top+lead)))pane.scrollTo({top:Math.max(0,pane.scrollTop+r.top-top-lead),behavior:typeof matchMedia==='function'&&matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 }
 function updateSpeaking(time,paused=false){
  if(time!==null&&Number.isFinite(time)&&DATA.alignment?.startsWith('editorial-')){
